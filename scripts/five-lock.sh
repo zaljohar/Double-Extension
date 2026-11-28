@@ -23,7 +23,7 @@ for bin in leanexport leanchecker leanchecker-paranoid con-leche con-ron nanoda_
   sha256sum "$prefix/bin/$bin" >> "$out/tool-binaries.sha256"
 done
 cp lean-toolchain lakefile.toml lake-manifest.json comparator.json specification.sha256 SEMANTIC_AUDIT.md "$out/"
-sha256sum DEST.lean DEST/*.lean Solution.lean Challenge.lean VerificationAudit.lean scripts/*.sh scripts/*.py .github/workflows/verify.yml > "$out/source.sha256"
+sha256sum DESTHU/*.lean Solution.lean Challenge.lean VerificationAudit.lean scripts/*.sh scripts/*.py scripts/*.json .github/workflows/verify.yml > "$out/source.sha256"
 git rev-parse HEAD > "$out/git-commit.txt" 2>/dev/null || printf 'not a git checkout\n' > "$out/git-commit.txt"
 
 bash scripts/verify.sh 2>&1 | tee "$out/native-build-and-audit.log"
@@ -39,14 +39,21 @@ record 'Dedicated semantic audit (S1-S7)' PASS
 lake build Challenge Solution 2>&1 | tee "$out/challenge-build.log"
 # Same focused root set used by Lean 4.36.0 Lake comparator (including the
 # primitive kernel names and the permitted axioms).
-targets=(Quot Quot.mk Quot.lift Quot.ind DESTVerification.exists_model
-  DESTSemantic.exists_audited_model DESTSemantic.exists_reference_model DESTSemantic.reference_consistent
+targets=(Quot Quot.mk Quot.lift Quot.ind DESTHU.core_topos DESTHU.extension_topos
   propext Classical.choice Quot.sound Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd
   Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft
   Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String
   String.mk Char optParam autoParam semiOutParam outParam)
+diagram_targets=(DESTHU.HUArrow.category DESTHU.HUArrow.mono_iff_monic
+  DESTHU.HUArrow.categorical_products DESTHU.HUArrow.categorical_equalizers
+  DESTHU.HUArrow.categorical_exponentials DESTHU.HUArrow.categorical_classifier
+  DESTHU.HUArrow.categorical_nno DESTHU.HUArrow.hasFiniteLimits)
 for mod in Challenge Solution; do
-  lake env leanexport "$mod" -- "${targets[@]}" > "$out/$mod.ndjson" 2> "$out/$mod-export.log"
+  roots=("${targets[@]}")
+  if [[ "$mod" == Solution ]]; then
+    roots+=("${diagram_targets[@]}")
+  fi
+  lake env leanexport "$mod" -- "${roots[@]}" > "$out/$mod.ndjson" 2> "$out/$mod-export.log"
   test -s "$out/$mod.ndjson"
 done
 # This is the exact focused proof export that all checkers will receive.
@@ -99,7 +106,7 @@ record '5 NanoDa + lean4lean' PASS
 (cd "$out" && sha256sum -c SHA256SUMS)
 sha256sum -c "$out/source.sha256"
 sha256sum -c specification.sha256
-printf 'Standard Lean: PASS\nFormal semantic audit: 7/7 PASS (reference specification requires human review)\nFive locks: 5/5 PASS\n' | tee "$out/PASS.txt"
+printf 'Standard Lean: PASS\nFormal categorical semantic audit: 7/7 PASS (reference specification requires human review)\nFive locks: 5/5 PASS\n' | tee "$out/PASS.txt"
 cat "$out/isolation.txt" >> "$out/PASS.txt"
 if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
   { echo '### DEST verification'; echo '```'; cat "$out/PASS.txt" "$out/semantic-verdict.tsv" "$out/verdict.tsv"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

@@ -1,24 +1,30 @@
-"""Emit a semantic-stage receipt only after kernel compilation and the axiom audit.
-This verifies evidence presence, not the natural-language-to-logic translation.
-"""
+"""Fail-closed audit of the exact Lean theorem reports (not an independent semantic oracle)."""
 from pathlib import Path
-import subprocess
-import sys
-
-report = Path(sys.argv[1])
-output = Path(sys.argv[2])
-output.unlink(missing_ok=True)
-# Reuse the strict axiom whitelist parser; a missing report is a hard error.
-subprocess.run([sys.executable, 'scripts/audit.py', str(report)], check=True)
-subprocess.run(['sha256sum', '-c', 'specification.sha256'], check=True)
-checks = [
-    ('S1', 'Scoped language and capture-avoiding renaming', 'first_language_translation; eval_rename; eval_atVar'),
-    ('S2', 'Closed reference axiom fidelity (formal)', 'first_extensionality_correct; second_extensionality_correct; comprehension_correct; uniformity_correct; self_test_correct; model_satisfies_reference'),
-    ('S3', 'All finite parameter contexts and permitted formulas', 'unary_translation; eval_close'),
-    ('S4', 'Same nonempty model', 'exists_audited_model; exists_reference_model'),
-    ('S5', 'Full-language induction, first membership', 'zero_correct; succ_correct; omega_correct; setInduction_correct; model_satisfies_reference'),
-    ('S6', 'Allowed axioms and frozen specification', 'audit.py; specification.sha256'),
-    ('S7', 'Syntactic consistency in declared calculus', 'soundness; consistent_of_model; reference_consistent'),
-]
-output.write_text('check\tresult\tscope\tevidence\n' + ''.join(
-    f'{k}\tPASS\t{label}\t{evidence}\n' for k, label, evidence in checks))
+import json,re,subprocess,sys
+report=Path(sys.argv[1]).read_text()
+output=Path(sys.argv[2]);output.unlink(missing_ok=True)
+subprocess.run(['sha256sum','-c','specification.sha256'],check=True)
+allowed={'propext','Classical.choice','Quot.sound'}
+checks=json.loads(Path('scripts/audit-targets.json').read_text())
+# The frozen manifest lists the challenge declarations. Require the diagrammatic
+# interpretation in the corresponding audit rows as well.
+bridges = {
+    'S4': ['category', 'categorical_products', 'categorical_equalizers', 'hasFiniteLimits'],
+    'S5': ['mono_iff_monic', 'categorical_exponentials', 'categorical_classifier'],
+    'S6': ['categorical_nno'],
+}
+rows=[]
+for k,(label,names) in checks.items():
+    names = names + ['HUArrow.' + n for n in bridges.get(k, [])]
+    for n in names:
+        name='DESTHU.'+n
+        pat=rf"['`]?{re.escape(name)}['`]?\s+depends on axioms:\s*\[([^\]]*)\]"
+        found=re.search(pat,report,re.S)
+        if found:
+            deps={s.strip().strip("'`") for s in found[1].split(',') if s.strip()}
+            if deps-allowed: raise SystemExit(f'{name}: unexpected axioms {deps-allowed}')
+        elif not re.search(rf"['`]?{re.escape(name)}['`]?\s+does not depend on any axioms",report):
+            raise SystemExit(f'Missing axiom report for {name}')
+    rows.append(f'{k}\tPASS\t{label}\t'+ '; '.join(names))
+output.write_text('check\tresult\tscope\tevidence\n'+'\n'.join(rows)+'\n')
+print('All expected audit reports present and within the permitted axiom list.')

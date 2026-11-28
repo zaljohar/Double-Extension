@@ -1,0 +1,93 @@
+{
+  "S1": [
+    "First-language formula semantics and binding",
+    [
+      "firstOnly_independent"
+    ]
+  ],
+  "S2": [
+    "UC2, uniformity, and hereditary closure",
+    [
+      "realize",
+      "uniform_of_members",
+      "hu_mem",
+      "hu_sub",
+      "power_hu",
+      "pair_coords",
+      "pair_unique"
+    ]
+  ],
+  "S3": [
+    "Concrete internal comprehension instances and graph realization",
+    [
+      "c_empty",
+      "c_copy",
+      "c_double",
+      "c_union",
+      "c_power",
+      "c_succ",
+      "c_omega",
+      "c_russell",
+      "c_product",
+      "c_exponential",
+      "c_identity",
+      "c_constant",
+      "c_compose",
+      "c_fst",
+      "c_snd",
+      "c_pairing",
+      "c_equalizer",
+      "c_inclusion",
+      "c_eval",
+      "c_section",
+      "c_curry",
+      "c_char",
+      "c_factor",
+      "c_successor",
+      "c_least",
+      "c_generated",
+      "collect_graph",
+      "make_map",
+      "graph_ext",
+      "graph_eq_of_sub"
+    ]
+  ],
+  "S4": [
+    "One hereditary realm, identity, composition and finite limits",
+    [
+      "category_exists",
+      "terminal_exists",
+      "products_exist",
+      "equalizers_exist"
+    ]
+  ],
+  "S5": [
+    "Exponential universal property and subobject classifier",
+    [
+      "exponential_hu",
+      "exponentials_exist",
+      "monic_iff_injective",
+      "classifier_exists"
+    ]
+  ],
+  "S6": [
+    "Internal von Neumann induction and recursion",
+    [
+      "i_goodnat",
+      "i_recursion",
+      "good_numbers",
+      "omega_exists",
+      "nat_succ_injective",
+      "internal_recursion",
+      "nno_exists"
+    ]
+  ],
+  "S7": [
+    "Exact endpoint and no internal universal HU collection; permitted axioms and frozen specification",
+    [
+      "core_topos",
+      "extension_topos",
+      "no_internal_HU_set"
+    ]
+  ]
+}

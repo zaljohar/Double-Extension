@@ -1,31 +1,12 @@
-import DEST.Specification
-import DEST.ReferenceLogic
-
+import DESTHU.Specification
 set_option autoImplicit false
-
-namespace DESTVerification
-
--- Comparator challenge only. This hole is never imported by the solution.
-theorem exists_model : ∃ (D : Set DEST.A) (r : D → D → Prop)
-    (num : ℕ → D) (w : D), ModelSpec D r num w := by
+namespace DESTHU
+-- Frozen statement fixture only. Never imported by the solution.
+theorem core_topos {X : Type} [Nonempty X] (m r : X → X → Prop) (T : Core m r) :
+    ToposWithNNO m r ∧ (¬ ∃ a, ∀ x, m x a ↔ HU m r x) := by
   sorry
 
-end DESTVerification
-
-namespace DESTSemantic
-
--- Statement fixtures only; never imported into the solution.
-theorem exists_audited_model : ∃ (D : Set DEST.A) (r : D → D → Prop)
-    (num : ℕ → D) (w : D),
-    DESTVerification.ModelSpec D r num w ∧
-    DESTReference.Satisfies (DESTVerification.first D) r := by
+theorem extension_topos {X : Type} [Nonempty X] (m r : X → X → Prop) (T : FullExtension m r) :
+    ToposWithNNO m r ∧ (¬ ∃ a, ∀ x, m x a ↔ HU m r x) := by
   sorry
-
-theorem exists_reference_model : ∃ (X : Type 1) (m1 m2 : X → X → Prop),
-    Nonempty X ∧ DESTReference.Satisfies m1 m2 ∧ WellFounded m1 := by
-  sorry
-
-theorem reference_consistent : DESTReference.Consistent := by
-  sorry
-
-end DESTSemantic
+end DESTHU

@@ -39,10 +39,10 @@ $$
 In particular, the external consistency statements are equivalent:
 
 $$
-\operatorname{Con}(\mathsf{Z}_2)\;\Longleftrightarrow\;\operatorname{Con}(B)\;\Longleftrightarrow\;\operatorname{Con}(T).
+\mathrm{Con}(\mathsf{Z}_2)\;\Longleftrightarrow\;\mathrm{Con}(B)\;\Longleftrightarrow\;\mathrm{Con}(T).
 $$
 
-**(iii)** *Externally, $\operatorname{Con}(\mathsf{ZF})\Longrightarrow\operatorname{Con}(B^+ + \mathsf{TI}_1)$.*
+**(iii)** *Externally, $\mathrm{Con}(\mathsf{ZF})\Longrightarrow\mathrm{Con}(B^+ + \mathsf{TI}_1)$.*
 
 **(iv)** *In every model of $B^+$ there is a single hereditarily uniform transitive object $W$ whose first-member structure satisfies $\mathsf{Z}$, including every instance of full Separation.*
 
@@ -56,17 +56,17 @@ The language $L$ has equality and two binary relation symbols $\in_1,\in_2$. Its
 
 $$
 \begin{aligned}
-\operatorname{U}(a)&\mathrel{:\Longleftrightarrow}\forall x\,(x\in_1a\leftrightarrow x\in_2a),\\
+\mathrm{U}(a)&\mathrel{:\Longleftrightarrow}\forall x\,(x\in_1a\leftrightarrow x\in_2a),\\
 a\subseteq_1b&\mathrel{:\Longleftrightarrow}\forall x\,(x\in_1a\to x\in_1b),\\
-\operatorname{Zero}(z)&\mathrel{:\Longleftrightarrow}\forall x\,\neg(x\in_1z),\\
-\operatorname{Succ}(a,b)&\mathrel{:\Longleftrightarrow}\forall x\,(x\in_1b\leftrightarrow(x=a\lor x\in_1a)),\\
-\operatorname{Ind}(z,t)&\mathrel{:\Longleftrightarrow}z\in_1t\land
- \forall a\,(a\in_1t\to\exists b\,(b\in_1t\land\operatorname{Succ}(a,b))),\\
-\operatorname{N}_z(a)&\mathrel{:\Longleftrightarrow}\forall t\,(\operatorname{Ind}(z,t)\to a\in_1t).
+\mathrm{Zero}(z)&\mathrel{:\Longleftrightarrow}\forall x\,\neg(x\in_1z),\\
+\mathrm{Succ}(a,b)&\mathrel{:\Longleftrightarrow}\forall x\,(x\in_1b\leftrightarrow(x=a\lor x\in_1a)),\\
+\mathrm{Ind}(z,t)&\mathrel{:\Longleftrightarrow}z\in_1t\land
+ \forall a\,(a\in_1t\to\exists b\,(b\in_1t\land\mathrm{Succ}(a,b))),\\
+\mathrm{N}_z(a)&\mathrel{:\Longleftrightarrow}\forall t\,(\mathrm{Ind}(z,t)\to a\in_1t).
 \end{aligned}
 $$
 
-An object $a$ is *uniform* if $\operatorname{U}(a)$ holds. Note that $\operatorname{N}_z$ is meaningful even in a structure with no inductive object. In that case, it holds for every object. In particular, the induction axiom below does not presuppose Infinity.
+An object $a$ is *uniform* if $\mathrm{U}(a)$ holds. Note that $\mathrm{N}_z$ is meaningful even in a structure with no inductive object. In that case, it holds for every object. In particular, the induction axiom below does not presuppose Infinity.
 
 <a id="def:base"></a>
 
@@ -86,10 +86,10 @@ $$
 
 $$
 \begin{aligned}
-\Bigl[\,&\bigwedge_{i=1}^{k}\operatorname{U}(p_i)
+\Bigl[\,&\bigwedge_{i=1}^{k}\mathrm{U}(p_i)
    \land \forall x\,(x\in_2a\leftrightarrow\varphi(x,\vec p))\\
  &{}\land\neg\varphi(a,\vec p)\Bigr]
- \;\Longrightarrow\;\operatorname{U}(a).
+ \;\Longrightarrow\;\mathrm{U}(a).
 \end{aligned}
 $$
 
@@ -99,10 +99,10 @@ The last condition can equivalently be written $a\notin_2 a$ under the preceding
 
 $$
 \begin{aligned}
-\Bigl[\,&\operatorname{Zero}(z)\land\psi(z,\vec q)\\
- &{}\land\forall a,b\,\bigl((\operatorname{N}_z(a)\land\operatorname{Succ}(a,b)\land\psi(a,\vec q))
+\Bigl[\,&\mathrm{Zero}(z)\land\psi(z,\vec q)\\
+ &{}\land\forall a,b\,\bigl((\mathrm{N}_z(a)\land\mathrm{Succ}(a,b)\land\psi(a,\vec q))
     \to\psi(b,\vec q)\bigr)\Bigr]\\
- &\Longrightarrow\quad \forall a\,(\operatorname{N}_z(a)\to\psi(a,\vec q)).
+ &\Longrightarrow\quad \forall a\,(\mathrm{N}_z(a)\to\psi(a,\vec q)).
 \end{aligned}
 $$
 
@@ -115,7 +115,7 @@ For example, let $r$ be the second-extension representative of $x\notin_1 x$. If
 **Definition 2.2** (Extensions of $B$). First-membership uniform subsethood ($\mathsf{US}_1$) is the sentence
 
 $$
-\forall a,b\,[(\operatorname{U}(a)\land b\subseteq_1a)\to\operatorname{U}(b)].
+\forall a,b\,[(\mathrm{U}(a)\land b\subseteq_1a)\to\mathrm{U}(b)].
 $$
 
 First-membership set induction ($\mathsf{TI}_1$) is the scheme
@@ -136,7 +136,7 @@ Throughout, $\mathsf{Z}_2$ is the first-order, two-sorted theory with number ope
 
 <a id="lem:collection"></a>
 
-**Lemma 3.1** (Uniform collection). Suppose $\varphi(x,\vec p)$ is an $L_1$-formula, each $p_i$ is uniform, and $\forall x(\varphi(x,\vec p)\to\operatorname{U}(x))$. There is a unique uniform object $a$ such that
+**Lemma 3.1** (Uniform collection). Suppose $\varphi(x,\vec p)$ is an $L_1$-formula, each $p_i$ is uniform, and $\forall x(\varphi(x,\vec p)\to\mathrm{U}(x))$. There is a unique uniform object $a$ such that
 
 $$
 \forall x\,(x\in_1a\leftrightarrow\varphi(x,\vec p)).
@@ -144,25 +144,25 @@ $$
 
 Its second extension is also given by $\varphi$.
 
-*Proof.* By (B3) take $a$ with the specified second extension. If $\neg\operatorname{U}(a)$, (B4) implies $\varphi(a,\vec p)$, whence $\operatorname{U}(a)$ by the hypothesis on the values of $\varphi$, a contradiction. Thus $a$ is uniform. First Extensionality gives uniqueness. ◻
+*Proof.* By (B3) take $a$ with the specified second extension. If $\neg\mathrm{U}(a)$, (B4) implies $\varphi(a,\vec p)$, whence $\mathrm{U}(a)$ by the hypothesis on the values of $\varphi$, a contradiction. Thus $a$ is uniform. First Extensionality gives uniqueness. ◻
 
 The scheme of Lemma [3.1](#lem:collection) yields a uniform empty object $z$ (using $x\ne x$) and uniform singletons and unordered pairs of uniform objects. For uniform $a,b$, the Kuratowski pair $\langle a,b\rangle=\{\{a\},\{a,b\}\}$ exists uniformly. Its coordinates are uniquely recoverable by membership tests. An object belongs to every member of the pair exactly when it is $a$. If an object other than $a$ belongs to some member of the pair, it is $b$. Otherwise $b=a$. If $g$ and each of its members are uniform, a uniform $p$ may be adjoined to it using the defining formula $x\in_1g\lor x=p$. The result again has uniform members.
 
 <a id="thm:omega"></a>
 
-**Theorem 3.2** (Infinity without an Infinity axiom). $B$ proves the existence of a unique pair of objects $z,w$ such that $\operatorname{Zero}(z)$, $\operatorname{Ind}(z,w)$, and
+**Theorem 3.2** (Infinity without an Infinity axiom). $B$ proves the existence of a unique pair of objects $z,w$ such that $\mathrm{Zero}(z)$, $\mathrm{Ind}(z,w)$, and
 
 $$
-\forall t\,(\operatorname{Ind}(z,t)\to w\subseteq_1t).
+\forall t\,(\mathrm{Ind}(z,t)\to w\subseteq_1t).
 $$
 
-Moreover, $\operatorname{U}(w)$, $\forall x(x\in_1w\to\operatorname{U}(x))$, and $x\in_1w\leftrightarrow\operatorname{N}_z(x)$.
+Moreover, $\mathrm{U}(w)$, $\forall x(x\in_1w\to\mathrm{U}(x))$, and $x\in_1w\leftrightarrow\mathrm{N}_z(x)$.
 
-*Proof.* Let $P(a)$ assert that $a$ and all its first members are uniform. By Lemma [3.1](#lem:collection), $z$ exists and $P(z)$ holds. Whenever $P(a)$ holds, apply the lemma to $x=a\lor x\in_1a$. It gives a uniform successor $b$ whose first members are uniform. Any other successor of $a$ equals $b$ by First Extensionality. Thus the induction step of (B5) holds for $P$, and $P(a)$ holds for every $a$ satisfying $\operatorname{N}_z(a)$.
+*Proof.* Let $P(a)$ assert that $a$ and all its first members are uniform. By Lemma [3.1](#lem:collection), $z$ exists and $P(z)$ holds. Whenever $P(a)$ holds, apply the lemma to $x=a\lor x\in_1a$. It gives a uniform successor $b$ whose first members are uniform. Any other successor of $a$ equals $b$ by First Extensionality. Thus the induction step of (B5) holds for $P$, and $P(a)$ holds for every $a$ satisfying $\mathrm{N}_z(a)$.
 
-Apply Lemma [3.1](#lem:collection) to the $L_1$-formula $\operatorname{N}_z(x)$ with uniform parameter $z$. This yields a uniform object $w$ with precisely these first members, each uniform. Every inductive object contains $z$, so $z\in_1w$. If $a\in_1w$, the preceding argument supplies its successor $b$. Every inductive object contains $a$ and has a successor of $a$ as a member. By functionality, that successor is $b$. Consequently $b\in_1w$. Therefore $w$ is inductive, and its defining equivalence makes it a subset of every inductive object. Uniqueness of $z$ and $w$ follows by extensionality. ◻
+Apply Lemma [3.1](#lem:collection) to the $L_1$-formula $\mathrm{N}_z(x)$ with uniform parameter $z$. This yields a uniform object $w$ with precisely these first members, each uniform. Every inductive object contains $z$, so $z\in_1w$. If $a\in_1w$, the preceding argument supplies its successor $b$. Every inductive object contains $a$ and has a successor of $a$ as a member. By functionality, that successor is $b$. Consequently $b\in_1w$. Therefore $w$ is inductive, and its defining equivalence makes it a subset of every inductive object. Uniqueness of $z$ and $w$ follows by extensionality. ◻
 
-We henceforth write $\omega=w$, $0=z$, and $N(a)$ for $a\in_1\omega$. Induction on $N$ with arbitrary $L$-formulas and parameters follows immediately from (B5). The alternative axiom presentation with explicit existence of a least inductive object and induction on its members is deductively equivalent to $B$: Theorem [3.2](#thm:omega) proves its axioms from $B$; in the other direction, leastness gives the equivalence of $N$ and $\operatorname{N}_z$, hence (B5). This equivalence holds also after adding $\mathsf{TI}_1$ or $\mathsf{US}_1$.
+We henceforth write $\omega=w$, $0=z$, and $N(a)$ for $a\in_1\omega$. Induction on $N$ with arbitrary $L$-formulas and parameters follows immediately from (B5). The alternative axiom presentation with explicit existence of a least inductive object and induction on its members is deductively equivalent to $B$: Theorem [3.2](#thm:omega) proves its axioms from $B$; in the other direction, leastness gives the equivalence of $N$ and $\mathrm{N}_z$, hence (B5). This equivalence holds also after adding $\mathsf{TI}_1$ or $\mathsf{US}_1$.
 
 <a id="sec:arith"></a>
 
@@ -188,7 +188,7 @@ Indeed, the base case is vacuous. If $b=S(c)$, then $a=c$ or $a\in_1c$; apply th
 
 **Lemma 4.2** (Internal finite recursion). *Let $H(a,b,c)$ be an $L_1$-formula such that for every pair of numbers $a,b$ there is a unique number $c$ satisfying $H(a,b,c)$. For any numbers $a,i,n$, there is a unique value at $n$ of the recursion with initial value $i$ and step $H(a,\cdot,\cdot)$. The value relation is $L_1$-definable and satisfies the zero and successor equations.*
 
-*Proof.* A recursion graph through $n$ is an object $g$ whose first members are exactly ordered pairs giving a function with domain the first members of $S(n)$, numerical values, initial value $i$ at zero, and the step condition whenever $k,l$ lie in its domain and $\operatorname{Succ}(k,l)$. The pair predicate is expressible by the first-language formulas for singletons and unordered pairs. Functionality, totality, and the transition condition are first-language formulas. The graph definition does not require a uniform graph.
+*Proof.* A recursion graph through $n$ is an object $g$ whose first members are exactly ordered pairs giving a function with domain the first members of $S(n)$, numerical values, initial value $i$ at zero, and the step condition whenever $k,l$ lie in its domain and $\mathrm{Succ}(k,l)$. The pair predicate is expressible by the first-language formulas for singletons and unordered pairs. Functionality, totality, and the transition condition are first-language formulas. The graph definition does not require a uniform graph.
 
 We prove by internal induction on $n$ that such a graph exists and that it and its members are uniform. At zero, use the singleton of $\langle 0,i\rangle$. At the successor of $n$, let $c$ be the unique number satisfying $H(a,g(n),c)$, and adjoin $\langle S(n),c\rangle$. The new index $S(n)$ is not in the old domain, by irreflexivity, and the new domain is the old domain with that index adjoined. The only new transition has predecessor $n$, by successor injectivity. A transition from the new index to an old index would imply, by transitivity, that $S(n)$ belongs to the old domain. A transition from it to itself would contradict the irreflexivity of its successor. Lemma [3.1](#lem:collection) supplies the enlarged graph with the required uniformity properties. The induction formula asserts existence of a graph, so the argument covers nonstandard indices as well.
 
@@ -215,7 +215,7 @@ $$
 \mathcal R=\{X:\forall x\,(x\in_1X\to N(x))\}.
 $$
 
-This is a domain predicate, not an assertion that the collection $\mathcal R$ is a set of DEST. Crucially, its definition does not require $\operatorname{U}(X)$. Membership of a number in a second-sort object is $\in_1$; equality is object equality, and First Extensionality gives set extensionality. The basic number axioms hold by Lemmas [4.1](#lem:numbers) and [4.2](#lem:recursion).
+This is a domain predicate, not an assertion that the collection $\mathcal R$ is a set of DEST. Crucially, its definition does not require $\mathrm{U}(X)$. Membership of a number in a second-sort object is $\in_1$; equality is object equality, and First Extensionality gives set extensionality. The basic number axioms hold by Lemmas [4.1](#lem:numbers) and [4.2](#lem:recursion).
 
 Relativize number quantifiers to $N$ and set quantifiers to the displayed domain predicate. For atomic arithmetic formulas, replace compound terms by their unique-value relations, and translate number-set membership by $\in_1$. Boolean connectives are unchanged. Induction on terms and formulas gives truth preservation; every translated formula belongs to $L_1$, even when set quantifiers alternate with number quantifiers. Full induction in the two-sorted structure follows from (B5), since its parameters need not be uniform.
 
@@ -420,7 +420,7 @@ In particular, the graph of $\in_2$ is a set by Separation on $d\times d$; the i
 
 <a id="eq:fixed"></a>
 $$
-\operatorname{U}(a)\quad\Longleftrightarrow\quad a=F(a)\quad\Longleftrightarrow\quad a\in u.\tag{5.4}
+\mathrm{U}(a)\quad\Longleftrightarrow\quad a=F(a)\quad\Longleftrightarrow\quad a\in u.\tag{5.4}
 $$
 
 The last equivalence follows from the fixed-point exclusion of [(5.2)](#eq:allowed). The construction is not an assignment of arbitrary subsets to objects, but a constrained bijection between internally collected families.
@@ -435,7 +435,7 @@ The last equivalence follows from the fixed-point exclusion of [(5.2)](#eq:allow
 
 *Proof.* First Extensionality follows from transitivity of $d$; Second Extensionality from injectivity of $F$. Every requested extension is in $u$ or $J$, hence has a representative under $F$. This proves comprehension. Suppose the parameters of a requested instance of uniformity are uniform, and its extension is $E=F(a)$. By [(5.4)](#eq:fixed), the parameters lie in $u$, so $E$ is protected. If $a\notin u$, admissibility implies $a\in E$, i.e. $a\in_2a$. Therefore the non-self-membership premise forces $a\in u$, which is precisely uniformity.
 
-The empty object, the internal numbers of $\mathcal S$, and $\omega$ all belong to $d$. Transitivity makes the empty object and successor relation agree with those of $\mathcal S$ whenever the objects in question belong to $d$. Consequently $\omega$ is inductive in $\mathcal D$. If $t$ is inductive in $\mathcal D$, induction in $\mathcal S$ shows $n\in t$ for all $n\in\omega$. The base holds by inductiveness of $t$, and the successor witness in $d$ must be the successor computed in $\mathcal S$. Thus $\omega$ is least inductive in $\mathcal D$, and $\operatorname{N}_z$ there picks out exactly the numbers of $\mathcal S$.
+The empty object, the internal numbers of $\mathcal S$, and $\omega$ all belong to $d$. Transitivity makes the empty object and successor relation agree with those of $\mathcal S$ whenever the objects in question belong to $d$. Consequently $\omega$ is inductive in $\mathcal D$. If $t$ is inductive in $\mathcal D$, induction in $\mathcal S$ shows $n\in t$ for all $n\in\omega$. The base holds by inductiveness of $t$, and the successor witness in $d$ must be the successor computed in $\mathcal S$. Thus $\omega$ is least inductive in $\mathcal D$, and $\mathrm{N}_z$ there picks out exactly the numbers of $\mathcal S$.
 
 For any fixed induction formula, relativize its quantifiers to $d$ and translate second membership by [(5.3)](#eq:relations), using the graph of $F$ as a parameter in $\mathcal S$. Induction in $\mathcal S$ applied to this translation proves (B5). For $\mathsf{TI}_1$, separate in $\mathcal S$ the set of points of $d$ falsifying the translated predicate. If it is nonempty, Foundation in $\mathcal S$ gives a minimal counterexample, contradicting progressiveness. Both arguments apply to formulas with arbitrary parameters and both membership symbols. Finally, [(5.1)](#eq:reflect) gives preservation of $s$ because it is a first-language sentence. ◻
 
@@ -453,7 +453,7 @@ For any fixed induction formula, relativize its quantifiers to $d$ and translate
 
 *Proof.* Fix a finite derivation of $\sigma^*$ in $T$. There are finitely many comprehension and uniformity formulas in it; let $Q$ contain them. Choose $s=\sigma^*$ in Theorem [5.3](#thm:fragment). Given any model of $\mathsf{Z}_2$, apply the published tree interpretation and pass to the constructible cut to obtain a weak set model with (R1)–(R4). The theorem gives an internal model of the finite axiom support of the derivation, retaining the truth of $s$. Ordinary soundness applied to that finite derivation yields $\mathcal D\models\sigma^*$, so $\mathcal S\models\sigma^*$. Lemma [5.1](#lem:arithmetic-preservation) identifies the von Neumann interpretation of arithmetic in $\mathcal S$ with the original number structure, including its addition and multiplication. Hence the original arithmetic model satisfies $\sigma$. Since the model of $\mathsf{Z}_2$ was arbitrary, first-order completeness gives $\mathsf{Z}_2\vdash\sigma$.
 
-For the second assertion, start with any model of $\mathsf{Z}_2$ and its interpreted weak set model. Every externally specified finite subset of $T$ has a model by Theorem [5.3](#thm:fragment), taking $s$ to be a logical truth. Classical first-order compactness (see ([10](#ref-enderton))), used externally, supplies one model of $T$. This step does not assert that the interpreted weak theory proves a single internal truth predicate for all fragments, nor that $\mathsf{Z}_2$ proves $\operatorname{Con}(T)$. ◻
+For the second assertion, start with any model of $\mathsf{Z}_2$ and its interpreted weak set model. Every externally specified finite subset of $T$ has a model by Theorem [5.3](#thm:fragment), taking $s$ to be a logical truth. Classical first-order compactness (see ([10](#ref-enderton))), used externally, supplies one model of $T$. This step does not assert that the interpreted weak theory proves a single internal truth predicate for all fragments, nor that $\mathsf{Z}_2$ proves $\mathrm{Con}(T)$. ◻
 
 <a id="cor:exact"></a>
 
@@ -464,7 +464,7 @@ $$
 \quad\Longleftrightarrow\quad T\vdash\sigma^* .
 $$
 
-In particular, $\operatorname{Con}(\mathsf{Z}_2)\leftrightarrow\operatorname{Con}(B)\leftrightarrow\operatorname{Con}(T)$.
+In particular, $\mathrm{Con}(\mathsf{Z}_2)\leftrightarrow\mathrm{Con}(B)\leftrightarrow\mathrm{Con}(T)$.
 
 *Proof.* Combine Corollary [4.4](#cor:lower), the inclusion $B\subseteq T$, and Theorem [6.1](#thm:upper). For the consistency equivalences one may either use an arithmetic contradiction in the comparison, or combine the model transformations, Friedman’s restriction and first-order completeness. No form of uniform subsethood is used in this argument. ◻
 
@@ -510,7 +510,7 @@ To verify $\mathsf{US}_1$, suppose $a\in U$ and the first trace of $b$ is includ
 
 The first relation is well-founded in the ambient metatheory, so every instance of $\mathsf{TI}_1$ holds, even for formulas involving the second relation. Since $\omega$ and every finite ordinal of the ambient ZFC universe are in $M$, the first members of $\omega$ in $M$ are those finite ordinals. Successor is preserved because its defining formula holds in $V_\beta$ and elementarity transfers it to $M$. Induction in the ambient universe shows that each inductive object in $M$ contains all these numbers. It also verifies (B5) on the resulting least inductive set.
 
-Thus, each specified finite fragment has a model in ZFC. For ZF, perform this fixed-fragment argument in the constructible universe $L$, which satisfies ZFC. The resulting set structure satisfies the specified fragment also in the surrounding universe, by absoluteness of satisfaction for fixed first-order formulas in set structures. Equivalently, any model of ZF admits the corresponding interpreted construction in its $L$. If ZF is consistent, first-order completeness and external compactness therefore give the asserted consistency. No single truth predicate for all fragments, inaccessible cardinal, or internal proof of $\operatorname{Con}(\mathsf{ZF})$ is used. ◻
+Thus, each specified finite fragment has a model in ZFC. For ZF, perform this fixed-fragment argument in the constructible universe $L$, which satisfies ZFC. The resulting set structure satisfies the specified fragment also in the surrounding universe, by absoluteness of satisfaction for fixed first-order formulas in set structures. Equivalently, any model of ZF admits the corresponding interpreted construction in its $L$. If ZF is consistent, first-order completeness and external compactness therefore give the asserted consistency. No single truth predicate for all fragments, inaccessible cardinal, or internal proof of $\mathrm{Con}(\mathsf{ZF})$ is used. ◻
 
 The corresponding Lean theorem constructs a model of $B+\mathsf{US}_1+\mathsf{TI}_1$ in its ambient type theory. It uses a rank cut of `ZFSet` closed under all the specified witness queries and a countable hull. The finite-reflection argument above supplies the separate reduction to ZF.
 
@@ -522,9 +522,9 @@ We now work in an arbitrary model of $B^+=B+\mathsf{US}_1$. Membership and subse
 
 <a id="def:hered"></a>
 
-**Definition 8.1**. An object $a$ is hereditarily uniform if $\operatorname{U}(a)$ and there is a transitive $t$ with $a\subseteq_1t$ and $\forall x(x\in_1t\to\operatorname{U}(x))$.
+**Definition 8.1**. An object $a$ is hereditarily uniform if $\mathrm{U}(a)$ and there is a transitive $t$ with $a\subseteq_1t$ and $\forall x(x\in_1t\to\mathrm{U}(x))$.
 
-This witness formulation is equivalent to the existence of a least transitive superset of $a$ with uniform members, together with $\operatorname{U}(a)$. Indeed, given a witness $t$, form the intersection of all transitive supersets of $a$, using the first-language formula for membership in that intersection with uniform parameter $a$. Its values are members of $t$ and hence uniform, so Lemma [3.1](#lem:collection) applies. The resulting intersection is transitive, contains $a$ as a subset, and is the least such superset. A transitive uniform object with uniform members is itself such a witness.
+This witness formulation is equivalent to the existence of a least transitive superset of $a$ with uniform members, together with $\mathrm{U}(a)$. Indeed, given a witness $t$, form the intersection of all transitive supersets of $a$, using the first-language formula for membership in that intersection with uniform parameter $a$. Its values are members of $t$ and hence uniform, so Lemma [3.1](#lem:collection) applies. The resulting intersection is transitive, contains $a$ as a subset, and is the least such superset. A transitive uniform object with uniform members is itself such a witness.
 
 <a id="lem:powerset"></a>
 
@@ -557,10 +557,10 @@ $$
 A_0=\omega,\qquad A_{S(n)}=\mathcal P_1(A_n).\tag{8.1}
 $$
 
-We must establish a single first-language stage relation, not just construct an external sequence for the standard numbers. Let $\operatorname{Stage}(n,a)$ assert that there exists a first-membership graph with natural-number indices through $n$, initial value $\omega$, and transitions given by the first-language power relation
+We must establish a single first-language stage relation, not just construct an external sequence for the standard numbers. Let $\mathrm{Stage}(n,a)$ assert that there exists a first-membership graph with natural-number indices through $n$, initial value $\omega$, and transitions given by the first-language power relation
 
 $$
-\operatorname{Power}(v,w)\mathrel{:\Longleftrightarrow}\forall y\,(y\in_1w\leftrightarrow y\subseteq_1v),
+\mathrm{Power}(v,w)\mathrel{:\Longleftrightarrow}\forall y\,(y\in_1w\leftrightarrow y\subseteq_1v),
 $$
 
 whose value at $n$ is $a$. The graph is coded by the uniform ordered-pair convention where pairs exist; its definition itself makes no uniformity demand. Explicitly one can use graphs with domain the first extension of $S(n)$, require a unique value at each index, and assert the initial and transition equations. Equivalently one can allow downward-closed graphs, requiring each recorded nonzero index to have its predecessor recorded, as in the formalization. Internal induction on the index gives the same stage values in both descriptions.
@@ -576,7 +576,7 @@ By Lemmas [8.2](#lem:powerset) and [8.3](#lem:omega-good), induction also shows
 *Proof.* The formula
 
 $$
-\exists n,a\,(n\in_1\omega\land\operatorname{Stage}(n,a)\land x\in_1a)
+\exists n,a\,(n\in_1\omega\land\mathrm{Stage}(n,a)\land x\in_1a)
 $$
 
 belongs to $L_1$ and its only needed parameters, zero and $\omega$, are uniform. Its prospective members are uniform by the stage argument. Hence Lemma [3.1](#lem:collection) produces a uniform object $W$ with exactly these members. In notation justified by the defining formula, its extension is
@@ -593,7 +593,7 @@ Finally, let $\theta(x,\vec p)$ be any first-order formula of the ordinary set-t
 
 <a id="rem:bounds"></a>
 
-**Remark 8.5**. Theorem [8.4](#thm:zermelo) gives the external implication $\operatorname{Con}(B^+)\Rightarrow\operatorname{Con}(\mathsf{Z})$ by first-order completeness. Together with Theorem [7.1](#thm:rank), this places the extensions with uniform subsethood between Zermelo set theory and ZF in consistency strength. The lower bound uses satisfaction of each standard instance of Separation on the same domain $W$. An arithmetized proof of consistency inside $B^+$ would require a separate argument.
+**Remark 8.5**. Theorem [8.4](#thm:zermelo) gives the external implication $\mathrm{Con}(B^+)\Rightarrow\mathrm{Con}(\mathsf{Z})$ by first-order completeness. Together with Theorem [7.1](#thm:rank), this places the extensions with uniform subsethood between Zermelo set theory and ZF in consistency strength. The lower bound uses satisfaction of each standard instance of Separation on the same domain $W$. An arithmetized proof of consistency inside $B^+$ would require a separate argument.
 
 <a id="sec:lean"></a>
 
@@ -643,9 +643,9 @@ Writing $\mathrm{FR}$ and $\mathrm{CI}$ for these two propositions, respectively
 $$
 \begin{gathered}
 \mathrm{FR}\land\mathrm{CI}\quad\Longrightarrow\\[-1pt]
-\Bigl[\bigl(\operatorname{Sat}(\mathsf{Z}_2)\leftrightarrow\operatorname{Sat}(B)\bigr)
+\Bigl[\bigl(\mathrm{Sat}(\mathsf{Z}_2)\leftrightarrow\mathrm{Sat}(B)\bigr)
 \;\land\;
-\bigl(\operatorname{Sat}(\mathsf{Z}_2)\leftrightarrow\operatorname{Sat}(T)\bigr)\Bigr].
+\bigl(\mathrm{Sat}(\mathsf{Z}_2)\leftrightarrow\mathrm{Sat}(T)\bigr)\Bigr].
 \end{gathered}
 $$
 

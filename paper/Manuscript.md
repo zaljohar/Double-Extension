@@ -26,10 +26,10 @@ U(a) \iff \forall x\,(x\in a\leftrightarrow x\in_2 a),
 \qquad
 a\subseteq b \iff \forall x\,(x\in a\to x\in b).
 $$
-Write $\operatorname{Tr}(t)$ for $\forall x,y\,(x\in y\land y\in t\to x\in t)$. Define
+Write $\mathrm{Tr}(t)$ for $\forall x,y\,(x\in y\land y\in t\to x\in t)$. Define
 $$
-\operatorname{HU}(a) \iff U(a)\land
-\exists t\bigl(\operatorname{Tr}(t)\land
+\mathrm{HU}(a) \iff U(a)\land
+\exists t\bigl(\mathrm{Tr}(t)\land
                  (\forall x\,(x\in t\to U(x)))\land a\subseteq t\bigr).
 $$
 The witness $t$ bounds the members of $a$ by inclusion.
@@ -160,7 +160,7 @@ Let $z$ be the first-empty object. Use B5 on the full-language formula
 $$
 \begin{aligned}
 Q(n)\iff {}& U(n)\land (\forall y\in n\,U(y))
-   \land \operatorname{Tr}(n)\\
+   \land \mathrm{Tr}(n)\\
  &{}\land n\notin n\land(\forall y\in n\,N_z(y)).
 \end{aligned}
 $$
